@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ service.title }} | Destiny Global{% endblock %}
+{% block content %}
+<section class="pagehero">
+  <div class="wrap reveal">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/services">Services</a><span>/</span>
+      <span>{{ service.title }}</span>
+    </nav>
+    <span class="eyebrow">DESTINY GLOBAL SERVICES</span>
+    <h1>{{ service.title }}<em>.</em></h1>
+    <p>{{ service.summary }}</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+      <a class="btn" href="{{ url_for('public.contact', service=service.slug) }}">Request this service ↗</a>
+      <a class="btn outline" href="/services">All services</a>
+    </div>
+  </div>
+</section>
+<section class="section wrap split">
+  <div class="reveal slide-left">
+    <span class="eyebrow">HOW WE CAN HELP</span>
+    <h2>Designed around <em>your event.</em></h2>
+  </div>
+  <div class="reveal slide-right">
+    <p class="lead">{{ service.overview }}</p>
+    <ul class="service-list">
+      {% for item in service.highlights %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    <p>Tell us what you have in mind and we will discuss the scope and quotation.</p>
+  </div>
+</section>
+{% endblock %}

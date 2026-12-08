@@ -1,0 +1,50 @@
+{% extends "admin_base.html" %}
+{% block admincontent %}
+<a class="link" href="/admin/messages">← Back to inbox</a>
+<article class="detail">
+  <div class="detailtop">
+    <div>
+      <span class="eyebrow">MESSAGE {{ m.reference }}</span>
+      <h1>{{ m.name }}</h1>
+      <p>Received {{ m.created_at|local_dt }}</p>
+    </div>
+    <span class="pill">{{ 'Unread' if not m.is_read else 'Read' }}</span>
+  </div>
+  <div class="sender">
+    {% for label,value in [
+      ('EMAIL', m.email),
+      ('PHONE', m.phone or 'Not provided'),
+      ('PREFERRED CONTACT', m.preferred_contact or 'Any'),
+      ('EVENT TYPE', m.event_type or 'Not specified'),
+      ('SERVICES NEEDED', m.services_needed or 'Not specified'),
+      ('EVENT DATE', m.event_date or 'Not specified'),
+      ('LOCATION', m.location or 'Not specified'),
+      ('EXPECTED GUESTS', m.guest_count or 'Not specified'),
+      ('BUDGET RANGE', m.budget_range or 'Not specified')
+    ] %}
+    <div><small>{{ label }}</small><span>{{ value }}</span></div>
+    {% endfor %}
+  </div>
+  <div class="messagebody">
+    <small>MESSAGE</small>
+    <p>{{ m.message }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="mailto:{{ m.email }}?subject=Re:%20Destiny%20Global%20Enquiry%20({{ m.reference }})">Reply by email ↗</a>
+    {% if wa_url %}
+    <a class="btn outline" href="{{ wa_url }}" target="_blank" rel="noopener">Reply on WhatsApp ↗</a>
+    {% endif %}
+    <button class="btn outline" type="button" data-copy="{{ m.reference }}">Copy reference</button>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="{{ 'unread' if m.is_read else 'read' }}">
+      <button class="btn outline">Mark as {{ 'unread' if m.is_read else 'read' }}</button>
+    </form>
+    <form method="post" onsubmit="return confirm('Delete this message permanently?')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="delete">
+      <button class="delete">Delete message</button>
+    </form>
+  </div>
+</article>
+{% endblock %}

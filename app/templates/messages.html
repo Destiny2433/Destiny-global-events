@@ -1,0 +1,59 @@
+{% extends "admin_base.html" %}
+{% block admincontent %}
+<div class="inboxhead">
+  <div>
+    <span class="eyebrow">YOUR MESSAGES</span>
+    <h1>Inbox</h1>
+    <p>Messages and event enquiries submitted through your website.</p>
+  </div>
+  <div class="count"><b>{{ unread }}</b><small>unread</small></div>
+</div>
+
+<div class="inboxcontrols">
+  <div class="tabs">
+    <a class="{{ 'active' if view=='all' else '' }}" href="{{ url_for('admin.messages', view='all', q=search or None) }}">All messages</a>
+    <a class="{{ 'active' if view=='unread' else '' }}" href="{{ url_for('admin.messages', view='unread', q=search or None) }}">Unread</a>
+    <a class="{{ 'active' if view=='read' else '' }}" href="{{ url_for('admin.messages', view='read', q=search or None) }}">Read</a>
+  </div>
+  <form class="inboxsearch" method="get" action="/admin/messages">
+    <input type="hidden" name="view" value="{{ view }}">
+    <input name="q" type="search" value="{{ search }}" placeholder="Search name, ref, email, city...">
+    <button class="btn mini" type="submit">Search</button>
+    {% if search %}
+    <a class="link" href="{{ url_for('admin.messages', view=view) }}">Clear</a>
+    {% endif %}
+  </form>
+</div>
+
+{% if messages %}
+<div class="list">
+  {% for m in messages %}
+  <a class="rowmsg {{ 'unread' if not m.is_read else '' }}" href="{{ url_for('admin.detail', mid=m.id) }}">
+    <span class="avatar">{{ m.name[:1]|upper }}</span>
+    <span class="msgmain">
+      <b>{{ m.name }} <small class="refpill">{{ m.reference }}</small></b>
+      <small>{{ m.event_type or 'Website message' }} · {{ m.message|truncate(105) }}</small>
+    </span>
+    <span class="msgdate">{{ m.created_at|local_dt('%d %b %Y') }}{% if not m.is_read %}<i>New</i>{% endif %}</span>
+  </a>
+  {% endfor %}
+</div>
+{% if pagination.pages > 1 %}
+<div class="pager">
+  {% if pagination.has_prev %}
+  <a class="btn outline mini" href="{{ url_for('admin.messages', view=view, q=search or None, page=pagination.prev_num) }}">← Previous</a>
+  {% endif %}
+  <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+  {% if pagination.has_next %}
+  <a class="btn outline mini" href="{{ url_for('admin.messages', view=view, q=search or None, page=pagination.next_num) }}">Next →</a>
+  {% endif %}
+</div>
+{% endif %}
+{% else %}
+<div class="empty">
+  <div>✉</div>
+  <h2>{{ 'No matching messages' if search else 'No messages here yet' }}</h2>
+  <p>{{ 'Try a different search keyword or clear the filter.' if search else 'When someone sends a message through your website, it will appear here.' }}</p>
+</div>
+{% endif %}
+{% endblock %}

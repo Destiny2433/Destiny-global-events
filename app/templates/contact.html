@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Contact | Destiny Global{% endblock %}
+{% block content %}
+<section class="pagehero">
+  <div class="wrap reveal slide-left">
+    <span class="eyebrow">START A CONVERSATION</span>
+    <h1>Tell us what you're <em>planning.</em></h1>
+    <p>Share a few details about your event. Our team will review your message and get back to you.</p>
+  </div>
+</section>
+<section class="section wrap contactgrid">
+  <div class="reveal slide-left">
+    <span class="eyebrow">LET'S CONNECT</span>
+    <h2>Every great event begins with <em>a conversation.</em></h2>
+    <p>Use the form to tell us about your event, the support you need and how we can reach you.</p>
+    <hr>
+    <b>Destiny Global Events & Productions</b>
+    <p>One Vision. Every Detail. Complete Events.</p>
+    <p><a class="link" href="mailto:{{ config.CONTACT_EMAIL }}">{{ config.CONTACT_EMAIL }}</a></p>
+    {% if config.CONTACT_PHONE %}
+    <p><a class="link" href="tel:{{ config.CONTACT_PHONE|replace(' ', '') }}">Call: {{ config.CONTACT_PHONE }}</a></p>
+    {% endif %}
+    {% if config.WHATSAPP_URL %}
+    <p><a class="link" href="{{ config.WHATSAPP_URL }}" target="_blank" rel="noopener">WhatsApp{% if config.WHATSAPP_DISPLAY %}: {{ config.WHATSAPP_DISPLAY }}{% endif %} ↗</a></p>
+    {% endif %}
+    <hr>
+    <b>Digital partner</b>
+    <p><a class="link" href="https://bit.ly/HiveryTech" target="_blank" rel="noopener">HiveryTech ↗</a></p>
+  </div>
+  <form class="form reveal slide-right" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if selected_service %}
+    <div class="flash" style="margin-bottom:16px;">Requesting: <b>{{ selected_service.title }}</b></div>
+    {% endif %}
+    <div class="formrow">
+      <label>Your name *<input name="name" required maxlength="120" placeholder="Full name" value="{{ form_data.get('name', '') }}"></label>
+      <label>Email address *<input name="email" type="email" required maxlength="180" placeholder="you@example.com" value="{{ form_data.get('email', '') }}"></label>
+    </div>
+    <div class="formrow">
+      <label>Phone number<input name="phone" type="tel" maxlength="50" placeholder="+234..." value="{{ form_data.get('phone', '') }}"></label>
+      <label>Preferred contact
+        <select name="preferred_contact">
+          <option value="">Any method</option>
+          {% for cp in contact_prefs %}
+          <option value="{{ cp }}" {% if form_data.get('preferred_contact') == cp %}selected{% endif %}>{{ cp }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="formrow">
+      <label>Event type
+        <select name="event_type">
+          <option value="">Choose event type</option>
+          {% for opt in event_types %}
+          <option value="{{ opt }}" {% if form_data.get('event_type') == opt %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Production scope
+        <select name="budget_range">
+          <option value="">Choose scope (optional)</option>
+          {% for b in budget_options %}
+          <option value="{{ b }}" {% if form_data.get('budget_range') == b %}selected{% endif %}>{{ b }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="formrow">
+      <label>Preferred event date<input name="event_date" type="date" min="{{ today }}" value="{{ form_data.get('event_date', '') }}"></label>
+      <label>Event location<input name="location" maxlength="180" placeholder="City or venue" value="{{ form_data.get('location', '') }}"></label>
+    </div>
+    <label>Expected guests<input name="guest_count" maxlength="40" placeholder="e.g. 200 guests" value="{{ form_data.get('guest_count', '') }}"></label>
+    <div class="check-group">
+      <span class="check-title">Support needed (optional)</span>
+      <div class="check-grid">
+        {% for sn in service_needs %}
+        <label class="check-chip">
+          <input type="checkbox" name="services_needed" value="{{ sn }}" {% if sn in selected_needs %}checked{% endif %}>
+          <span>{{ sn }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <label>Tell us about your event *<textarea name="message" rows="6" required maxlength="8000" placeholder="What are you planning, and what support do you need?">{{ form_data.get('message', '') }}</textarea></label>
+    <div class="hp"><input name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit">Send your message ↗</button>
+    <small>Your details will only be used to respond to your enquiry.</small>
+  </form>
+</section>
+{% endblock %}

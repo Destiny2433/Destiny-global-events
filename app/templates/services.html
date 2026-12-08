@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Services | Destiny Global{% endblock %}
+{% block content %}
+<section class="pagehero">
+  <div class="wrap reveal slide-left">
+    <span class="eyebrow">OUR SERVICES</span>
+    <h1>Everything your event needs.<br><em>One coordinated vision.</em></h1>
+    <p>Choose the support you need — from one specialist service to coordinated event delivery.</p>
+  </div>
+</section>
+<section class="section wrap">
+  <div class="cards">
+    {% for s in services %}
+    <a class="card reveal zoom-in" href="{{ url_for('public.service', slug=s.slug) }}">
+      <small>{{ '%02d'|format(loop.index) }}</small>
+      <div class="symbol">✦</div>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.summary }}</p>
+      <b>Learn more ↗</b>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

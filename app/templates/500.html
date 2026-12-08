@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Something Went Wrong | Destiny Global{% endblock %}
+{% block content %}
+<section class="section center">
+  <div class="wrap">
+    <span class="eyebrow">500 · TEMPORARY ISSUE</span>
+    <h1>Something went <em>wrong on our side.</em></h1>
+    <p>Please try again in a moment, or reach out to us directly by email.</p>
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a class="btn" href="/">Back to homepage ↗</a>
+      <a class="btn outline" href="mailto:{{ config.CONTACT_EMAIL }}">Email our team</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

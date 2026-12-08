@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}About | Destiny Global{% endblock %}
+{% block content %}
+<section class="pagehero">
+  <div class="wrap reveal slide-left">
+    <span class="eyebrow">WHO WE ARE</span>
+    <h1>Purposeful planning.<br><em>Confident delivery.</em></h1>
+    <p>We bring creative thinking and practical coordination together to help people and organisations host meaningful events.</p>
+  </div>
+</section>
+<section class="section wrap split">
+  <div class="reveal slide-left">
+    <span class="eyebrow">OUR APPROACH</span>
+    <h2>Every detail has <em>a purpose.</em></h2>
+  </div>
+  <div class="reveal slide-right">
+    <p class="lead">Destiny Global Events & Productions is a full-service event planning and production company serving churches, schools, corporate organisations, families and individuals.</p>
+    <p>We listen first, plan carefully and coordinate the right people and resources for each event. Our focus is a well-organised experience, built around your needs.</p>
+  </div>
+</section>
+<section class="section pale">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">WHAT GUIDES US</span>
+      <h2>Our values</h2>
+    </div>
+    <div class="cards four">
+      {% for t,d in [('Excellence','We care about the details and the standard of every delivery.'),('Creativity','We approach each event with fresh thinking.'),('Reliability','We value preparation, communication and follow-through.'),('Collaboration','We work with clients, teams and trusted partners.')] %}
+      <article class="card reveal zoom-in">
+        <small>{{ '%02d'|format(loop.index) }}</small>
+        <h3>{{ t }}</h3>
+        <p>{{ d }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

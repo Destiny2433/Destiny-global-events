@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Portfolio | Destiny Global{% endblock %}
+{% block content %}
+<section class="pagehero">
+  <div class="wrap reveal slide-left">
+    <span class="eyebrow">OUR PORTFOLIO</span>
+    <h1>Experiences are made<br><em>to be remembered.</em></h1>
+    <p>A growing collection of the events and productions we help bring to life.</p>
+  </div>
+</section>
+
+<section class="section wrap split">
+  <div class="portfolio-art reveal zoom-in">
+    <span>DESTINY GLOBAL</span>
+    <strong>YOUR EVENT.<br>YOUR MOMENT.</strong>
+    <small>PROJECT GALLERY</small>
+  </div>
+  <div class="reveal slide-right">
+    <span class="eyebrow">A NOTE ABOUT OUR WORK</span>
+    <h2>Real work. <em>Real moments.</em></h2>
+    <p>Our portfolio will feature approved photographs, videos and project stories as work is completed and published. We do not display invented client projects or testimonials.</p>
+    <a class="btn" href="/contact">Work with us ↗</a>
+  </div>
+</section>
+
+<section class="section pale">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">SHOWCASE CATEGORIES</span>
+      <h2>What we produce</h2>
+    </div>
+    <div class="filter-pills" role="tablist" aria-label="Portfolio categories">
+      <button class="filter-pill active" type="button" data-filter="all">All categories</button>
+      <button class="filter-pill" type="button" data-filter="concerts">Concerts &amp; Stage</button>
+      <button class="filter-pill" type="button" data-filter="church">Church Events</button>
+      <button class="filter-pill" type="button" data-filter="school">School Events</button>
+      <button class="filter-pill" type="button" data-filter="corporate">Corporate</button>
+      <button class="filter-pill" type="button" data-filter="private">Private Celebrations</button>
+    </div>
+    <div class="portfolio-grid">
+      {% for cat, label, title, desc in [
+        ('concerts', 'CONCERTS & STAGE', 'Live Stage & Sound Productions', 'Approved concert, lighting, and LED stage photography will appear here.'),
+        ('church', 'CHURCH EVENTS', 'Conventions & Worship Nights', 'Approved ministry convention and worship production galleries coming soon.'),
+        ('school', 'SCHOOL EVENTS', 'Graduations & Inter-House Sports', 'Approved school ceremony and cultural day highlights coming soon.'),
+        ('corporate', 'CORPORATE', 'Conferences, Launches & Awards', 'Approved corporate seminar and brand launch case studies coming soon.'),
+        ('private', 'PRIVATE', 'Weddings & Milestone Celebrations', 'Approved private celebration and venue styling galleries coming soon.'),
+        ('concerts', 'MEDIA & BROADCAST', 'Livestream & Event Coverage', 'Approved multi-camera highlight reels and broadcast setups coming soon.')
+      ] %}
+      <article class="portfolio-slot reveal zoom-in" data-category="{{ cat }}">
+        <small>{{ label }}</small>
+        <h3>{{ title }}</h3>
+        <p>{{ desc }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

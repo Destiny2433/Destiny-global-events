@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Destiny Global Events & Productions{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap herogrid">
+    <div class="reveal slide-left">
+      <span class="eyebrow">EVENTS • PRODUCTION • EXPERIENCES</span>
+      <h1>We bring every <span class="type-wrap"><em data-typewriter='["event to life.","church gathering.","stage production.","school celebration.","special occasion."]'>event to life.</em><span class="type-cursor" aria-hidden="true"></span></span></h1>
+      <p>Thoughtful planning. Creative production. Seamless coordination. We help churches, schools, organisations and individuals create events that matter.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact">Plan Your Event ↗</a>
+        <a class="btn outline" href="/services">Explore Services</a>
+      </div>
+      <small class="note">From the first idea to the final moment.</small>
+    </div>
+    <div class="stage reveal zoom-in">
+      <span>YOUR VISION, OUR PRODUCTION</span>
+      <strong>MAKE IT<br>MEMORABLE.</strong>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap split">
+  <div class="reveal slide-left">
+    <span class="eyebrow">WELCOME TO DESTINY GLOBAL</span>
+    <h2>More than an event. <em>A complete experience.</em></h2>
+  </div>
+  <div class="reveal slide-right">
+    <p class="lead">Every gathering has a purpose. We bring the planning, people, production and details together so you can focus on what matters most.</p>
+    <a class="link" href="/about">Discover our approach ↗</a>
+  </div>
+</section>
+
+<section class="section pale">
+  <div class="wrap">
+    <div class="heading">
+      <div class="reveal fade-down">
+        <span class="eyebrow">WHAT WE DO</span>
+        <h2>Services built around <em>your vision.</em></h2>
+      </div>
+      <a class="link reveal" href="/services">All services ↗</a>
+    </div>
+    <div class="cards">
+      {% for s in services[:6] %}
+      <a class="card reveal zoom-in" href="{{ url_for('public.service', slug=s.slug) }}">
+        <small>{{ '%02d'|format(loop.index) }}</small>
+        <div class="symbol">✦</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.summary }}</p>
+        <b>Explore service ↗</b>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="blueband">
+  <div class="wrap reveal zoom-out">
+    <span class="eyebrow">BUILT FOR EVERY KIND OF GATHERING</span>
+    <h2>Churches. Schools. Businesses. <em>People.</em></h2>
+    <p>From intimate celebrations to large-scale productions, we shape the right team and plan for every occasion.</p>
+    <a class="btn white" href="/contact">Let's talk about your event ↗</a>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="reveal">
+    <span class="eyebrow">A CLEAR WAY FORWARD</span>
+    <h2>From idea to <em>unforgettable.</em></h2>
+  </div>
+  <div class="steps">
+    {% for t,d in [('Listen','We understand your vision, audience and priorities.'),('Plan','We shape the concept, requirements and practical details.'),('Coordinate','We bring people, suppliers and production together.'),('Deliver','We manage the day and help bring the experience to life.')] %}
+    <article class="reveal zoom-in">
+      <small>{{ '%02d'|format(loop.index) }}</small>
+      <h3>{{ t }}</h3>
+      <p>{{ d }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section pale">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">COMMON QUESTIONS</span>
+      <h2>Helpful answers <em>before we talk.</em></h2>
+    </div>
+    <div class="faq-list">
+      {% for q, a in [
+        ('What kinds of events does Destiny Global handle?', 'We support church conventions and worship nights, school graduations and inter-house sports, corporate conferences and launches, concerts, and private celebrations such as weddings and anniversaries.'),
+        ('Can we book just one service, such as sound, stage, or decoration?', 'Yes. You can engage us for complete end-to-end event coordination or choose specific specialist services such as stage production, media & livestreaming, venue styling, or equipment coordination.'),
+        ('How early should we reach out before our event date?', 'For large concerts, conferences, or multi-day conventions, reaching out 6–12 weeks ahead gives the best planning window. For smaller or urgent programmes, send us a message and we will confirm availability.'),
+        ('How do quotations and pricing work?', 'Every event has different venue, guest, and technical needs. Share your date, location, expected guest count, and priorities via our contact form and we will prepare a clear, tailored scope.')
+      ] %}
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>{{ q }}</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>{{ a }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="hivery">
+  <div class="wrap hiveryrow reveal">
+    <div>
+      <span class="eyebrow">OUR DIGITAL PARTNER</span>
+      <h2>Technology for your next big idea.</h2>
+      <p>HiveryTech creates websites, apps, graphic designs and e-commerce solutions.</p>
+    </div>
+    <a class="btn" href="https://bit.ly/HiveryTech" target="_blank" rel="noopener">Visit HiveryTech ↗</a>
+  </div>
+</section>
+
+<section class="section center">
+  <div class="wrap reveal zoom-in">
+    <span class="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
+    <h2>Your next event starts <em>with a conversation.</em></h2>
+    <a class="btn" href="/contact">Request a Quote ↗</a>
+  </div>
+</section>
+{% endblock %}

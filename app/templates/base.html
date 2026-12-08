@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#103b82">
+  <meta name="description" content="{% block meta_description %}Destiny Global Events & Productions — planning, production and event coordination.{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Destiny Global Events & Productions">
+  <meta property="og:title" content="{% block og_title %}Destiny Global Events & Productions{% endblock %}">
+  <meta property="og:description" content="Thoughtful planning, creative production and seamless coordination for churches, schools, corporate organisations and private events.">
+  <meta property="og:image" content="{{ url_for('static', filename='images/icon-512.png', _external=True) }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon-192.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <title>{% block title %}Destiny Global Events & Productions{% endblock %}</title>
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <header class="header">
+    <div class="wrap nav">
+      <a href="/"><img class="logo" src="{{ url_for('static', filename='images/destiny-global-logo.webp') }}" alt="Destiny Global Events & Productions"></a>
+      <button class="menu" aria-label="Toggle menu">☰</button>
+      <nav>
+        <a class="{{ 'active' if request.endpoint == 'public.home' else '' }}" href="/">Home</a>
+        <a class="{{ 'active' if request.endpoint == 'public.about' else '' }}" href="/about">About</a>
+        <a class="{{ 'active' if request.endpoint in ('public.services', 'public.service') else '' }}" href="/services">Services</a>
+        <a class="{{ 'active' if request.endpoint == 'public.portfolio' else '' }}" href="/portfolio">Portfolio</a>
+        <a class="navbtn" href="/contact">Plan Your Event</a>
+      </nav>
+    </div>
+  </header>
+  {% with msgs=get_flashed_messages(with_categories=true) %}
+    {% for cat,msg in msgs %}
+      <div class="wrap flash {{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <div class="wrap footgrid">
+      <div>
+        <img class="footlogo" src="{{ url_for('static', filename='images/destiny-global-logo.webp') }}" alt="Destiny Global">
+        <p>One Vision. Every Detail. Complete Events.</p>
+        {% if config.SERVICE_AREAS %}
+        <p>{{ config.SERVICE_AREAS }}</p>
+        {% endif %}
+      </div>
+      <div>
+        <b>Explore</b>
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/portfolio">Portfolio</a>
+      </div>
+      <div>
+        <b>Contact</b>
+        <a href="/contact">Request a quote</a>
+        <a href="mailto:{{ config.CONTACT_EMAIL }}">Email us</a>
+        {% if config.CONTACT_PHONE %}
+        <a href="tel:{{ config.CONTACT_PHONE|replace(' ', '') }}">Call: {{ config.CONTACT_PHONE }}</a>
+        {% endif %}
+        {% if config.WHATSAPP_URL %}
+        <a href="{{ config.WHATSAPP_URL }}" target="_blank" rel="noopener">WhatsApp{% if config.WHATSAPP_DISPLAY %}: {{ config.WHATSAPP_DISPLAY }}{% endif %} ↗</a>
+        {% endif %}
+        {% if config.SOCIAL_INSTAGRAM %}
+        <a href="{{ config.SOCIAL_INSTAGRAM }}" target="_blank" rel="noopener">Instagram ↗</a>
+        {% endif %}
+        {% if config.SOCIAL_FACEBOOK %}
+        <a href="{{ config.SOCIAL_FACEBOOK }}" target="_blank" rel="noopener">Facebook ↗</a>
+        {% endif %}
+        {% if config.SOCIAL_YOUTUBE %}
+        <a href="{{ config.SOCIAL_YOUTUBE }}" target="_blank" rel="noopener">YouTube ↗</a>
+        {% endif %}
+      </div>
+      <div>
+        <b>Digital partner</b>
+        <p>Websites, apps, design and e-commerce solutions.</p>
+        <a href="https://bit.ly/HiveryTech" target="_blank" rel="noopener">Visit HiveryTech ↗</a>
+      </div>
+    </div>
+    <div class="wrap copyright">© <span id="year"></span> Destiny Global Events & Productions.</div>
+  </footer>
+  {% if config.WHATSAPP_URL %}
+  <a class="float-wa" href="{{ config.WHATSAPP_URL }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">WhatsApp Us ↗</a>
+  {% endif %}
+  <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+</body>
+</html>
